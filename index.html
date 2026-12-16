@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nikola Karam · Portfolio</title>
+  <meta name="description" content="Nikola Karam is a Washington, DC business technology professional studying information systems and AI at George Washington University.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230e1c36'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='26' fill='%238eb0ff'%3ENK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0e1c36;
+      --ink-soft: #31445f;
+      --cream: #f2f5fb;
+      --paper: #ffffff;
+      --brass: #2454e0;
+      --brass-bright: #8eb0ff;
+      --line: rgba(14, 28, 54, 0.12);
+      --muted: #5c6b82;
+      --teal: #1639b0;
+      --shadow: 0 18px 50px rgba(14, 28, 54, 0.08);
+      --nav-h: 76px;
+      --serif: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+      --sans: "Inter", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: var(--sans);
+      font-weight: 400;
+      line-height: 1.65;
+      font-size: 1.05rem;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; margin: 0; }
+    p { margin: 0; }
+    ul, ol { margin: 0; padding: 0; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brass);
+      font-weight: 500;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 1.6rem;
+      height: 1px;
+      background: var(--brass-bright);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      animation: fade-up 0.8s ease forwards;
+      animation-play-state: paused;
+    }
+    .reveal.in { animation-play-state: running; }
+    @keyframes fade-up {
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Nav */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+    }
+    .site-nav.scrolled {
+      background: rgba(242, 245, 251, 0.92);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 var(--line);
+    }
+    .nav-inner {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .logo {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      text-decoration: none;
+      letter-spacing: -0.03em;
+    }
+    .logo span { color: var(--brass); }
+    .nav-links {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      list-style: none;
+    }
+    .nav-highlight {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 999px;
+      background: var(--ink);
+      z-index: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s ease, width 0.35s ease, height 0.35s ease, opacity 0.25s ease;
+    }
+    .nav-links a {
+      position: relative;
+      z-index: 1;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      transition: color 0.35s ease, background 0.35s ease;
+    }
+    .nav-links a:hover {
+      background: rgba(14, 28, 54, 0.06);
+    }
+    .nav-links a.active,
+    .nav-links a.active:hover {
+      background: transparent;
+      color: var(--cream);
+    }
+    .nav-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 12px;
+      padding: 0;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: var(--ink);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: calc(var(--nav-h) + 1.5rem) 0 3rem;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(36px);
+      animation: drift 24s ease-in-out infinite alternate;
+    }
+    .orb-a {
+      width: 46vw;
+      height: 46vw;
+      min-width: 280px;
+      min-height: 280px;
+      background: rgba(36, 84, 224, 0.2);
+      top: -16%;
+      right: -8%;
+    }
+    .orb-b {
+      width: 40vw;
+      height: 40vw;
+      min-width: 240px;
+      min-height: 240px;
+      background: rgba(142, 176, 255, 0.55);
+      bottom: -20%;
+      left: -12%;
+      animation-duration: 30s;
+      animation-delay: -8s;
+    }
+    .orb-c {
+      width: 24vw;
+      height: 24vw;
+      min-width: 160px;
+      min-height: 160px;
+      background: rgba(36, 84, 224, 0.12);
+      top: 38%;
+      left: 46%;
+      animation-duration: 20s;
+      animation-direction: alternate-reverse;
+    }
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(6%, -8%, 0) scale(1.1); }
+    }
+    .hero::after {
+      content: "NK";
+      position: absolute;
+      right: -0.08em;
+      bottom: -0.22em;
+      font-family: var(--serif);
+      font-size: clamp(12rem, 28vw, 26rem);
+      line-height: 0.8;
+      color: rgba(14, 28, 54, 0.05);
+      pointer-events: none;
+      letter-spacing: -0.06em;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 1.15rem;
+    }
+    .hero h1 {
+      font-size: clamp(4.8rem, 13vw, 10.5rem);
+      font-weight: 700;
+      letter-spacing: -0.055em;
+      line-height: 0.84;
+      max-width: 8ch;
+    }
+    .hero-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      min-height: 1.7em;
+      max-width: 40rem;
+      font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+    .caret {
+      width: 2px;
+      height: 0.95em;
+      margin-left: 3px;
+      background: var(--brass);
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 0.4rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.7rem 1.25rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 500;
+      border: 1px solid transparent;
+    }
+    .btn-dark { background: var(--brass); color: #ffffff; }
+    .btn-dark:hover { background: var(--teal); }
+    .btn-line { border-color: var(--ink); background: transparent; }
+    .btn-line:hover { background: var(--ink); color: var(--cream); }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      margin-top: 1rem;
+    }
+    .stat {
+      padding: 1.3rem 1.2rem 0.2rem 0;
+    }
+    .stat + .stat { padding-left: 1.2rem; border-left: 1px solid var(--line); }
+    .stat strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+    .stat span { color: var(--muted); font-size: 0.92rem; }
+
+    section { padding: 6.5rem 0; }
+    .section-head {
+      display: grid;
+      gap: 0.9rem;
+      margin-bottom: 2.8rem;
+      max-width: 40rem;
+    }
+    .section-head h2 { font-size: clamp(2.4rem, 5vw, 4rem); }
+
+    /* About */
+    .about { background: var(--paper); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(240px, 0.85fr) 1.3fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .portrait-frame {
+      position: relative;
+      margin: 0 1rem 1rem 0;
+    }
+    .portrait-frame::before {
+      content: "";
+      position: absolute;
+      inset: 18px -16px -16px 16px;
+      border: 1px solid var(--brass-bright);
+    }
+    .portrait-frame img {
+      position: relative;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center 30%;
+      filter: saturate(0.92);
+    }
+    .portrait-caption {
+      margin-top: 1.4rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .bio { display: grid; gap: 1rem; color: var(--ink-soft); }
+    .bio p:first-of-type { font-size: 1.15rem; color: var(--ink); }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; list-style: none; }
+    .about-actions { margin-top: 1.35rem; }
+    .chips li {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.88rem;
+      background: var(--cream);
+    }
+    .timeline { list-style: none; margin-top: 1.6rem; display: grid; gap: 0; }
+    .timeline li {
+      display: grid;
+      grid-template-columns: 9.5rem 1fr;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .timeline time { color: var(--brass); font-size: 0.88rem; font-weight: 500; padding-top: 0.15rem; }
+    .timeline strong { display: block; font-weight: 600; }
+    .timeline em { font-style: normal; color: var(--muted); font-size: 0.92rem; }
+
+    /* Projects */
+    .projects { background: var(--cream); }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: -0.8rem 0 1.5rem;
+    }
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 0.48rem 0.95rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--brass);
+      color: var(--ink);
+    }
+    .filter-btn.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--cream);
+    }
+    .project-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+    .project {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 1.45rem 1.4rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .project.reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+    .project.is-out {
+      animation: none;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+    }
+    .project[hidden] { display: none; }
+    .project-index {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass);
+      font-weight: 600;
+    }
+    .project h3 {
+      font-size: clamp(1.45rem, 2vw, 1.85rem);
+      margin: 0;
+    }
+    .project p { color: var(--ink-soft); }
+    .project .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: auto;
+      padding-top: 0.6rem;
+      list-style: none;
+    }
+    .tags li {
+      background: var(--cream);
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    /* Recipes */
+    .recipes {
+      background:
+        radial-gradient(ellipse 50% 40% at 100% 0%, rgba(142, 176, 255, 0.2), transparent 55%),
+        var(--ink);
+      color: var(--cream);
+    }
+    .recipes .section-head p { color: rgba(242, 245, 251, 0.74); }
+    .recipe-grid { display: grid; gap: 1.5rem; }
+    .recipe {
+      border: 1px solid rgba(242, 245, 251, 0.16);
+      border-radius: 24px;
+      padding: 1.6rem;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .recipe-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: flex-end;
+      border-bottom: 1px solid rgba(242, 245, 251, 0.16);
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.3rem;
+    }
+    .recipe h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); max-width: 18ch; }
+    .recipe-meta { color: var(--brass-bright); font-size: 0.92rem; text-align: right; }
+    .recipe-body {
+      display: grid;
+      grid-template-columns: 0.9fr 1.2fr;
+      gap: 2rem;
+    }
+    .recipe h4 {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass-bright);
+      font-weight: 600;
+      margin: 1.1rem 0 0.55rem;
+    }
+    .recipe h4:first-child { margin-top: 0; }
+    .recipe ul, .recipe ol { display: grid; gap: 0.45rem; color: rgba(242, 245, 251, 0.88); }
+    .recipe ul { list-style: none; }
+    .recipe ul li::before {
+      content: "·";
+      color: var(--brass-bright);
+      margin-right: 0.45rem;
+    }
+    .recipe ol { padding-left: 1.15rem; }
+    .recipe ol li::marker { color: var(--brass-bright); font-family: var(--serif); }
+    .method {
+      margin-top: 0.35rem;
+      padding-left: 0.2rem;
+      color: rgba(242, 245, 251, 0.88);
+    }
+    .method strong { color: var(--cream); }
+
+    /* Contact */
+    .contact { background: var(--paper); }
+    .contact-panel {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 2rem;
+      align-items: end;
+      border-top: 1px solid var(--line);
+      padding-top: 2.5rem;
+    }
+    .contact h2 { font-size: clamp(2.8rem, 6vw, 5rem); max-width: 10ch; }
+    .contact-side { display: grid; gap: 1rem; justify-items: start; }
+    .contact-side p { color: var(--muted); }
+    .link-url {
+      font-size: 0.95rem;
+      color: var(--brass);
+      word-break: break-all;
+    }
+    footer {
+      background: var(--ink);
+      color: rgba(242, 245, 251, 0.78);
+      padding: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem 1.5rem;
+      flex-wrap: wrap;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+      list-style: none;
+    }
+    .footer-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-links a:hover { color: var(--brass-bright); }
+    .footer-end {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      margin-left: auto;
+    }
+    .back-top {
+      color: rgba(242, 245, 251, 0.72);
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+    .back-top:hover { color: var(--brass-bright); }
+
+    :focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 860px) {
+      .about-grid,
+      .recipe-body,
+      .contact-panel,
+      .project-list { grid-template-columns: 1fr; }
+      .stat-row { grid-template-columns: 1fr; }
+      .stat + .stat { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+      .recipe-head { flex-direction: column; align-items: flex-start; }
+      .recipe-meta { text-align: left; }
+      .timeline li { grid-template-columns: 1fr; gap: 0.15rem; }
+      .portrait-frame { max-width: 420px; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-toggle { display: flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+        padding: 0.8rem 1.25rem 1.1rem;
+        background: var(--cream);
+        border-bottom: 1px solid var(--line);
+        z-index: 2;
+        box-shadow: 0 16px 30px rgba(14, 28, 54, 0.08);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 0.75rem 0.8rem; }
+      .hero { align-items: center; }
+      .hero::after { content: none; }
+      section { padding: calc(var(--nav-h) + 2.2rem) 0 4.2rem; }
+      .wrap { width: min(1120px, calc(100% - 1.6rem)); }
+      .nav-inner { width: min(1120px, calc(100% - 1.6rem)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { animation: none; opacity: 1; transform: none; }
+      .orb, .caret, .project { animation: none; transition: none; }
+    }
+  </style>
+  <noscript>
+    <style>.reveal { opacity: 1; transform: none; animation: none; }</style>
+  </noscript>
+</head>
+<body>
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <a class="logo" href="#home">Niko<span>la</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#recipes">Recipes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="orb orb-a"></span>
+        <span class="orb orb-b"></span>
+        <span class="orb orb-c"></span>
+      </div>
+      <div class="wrap hero-grid">
+        <p class="eyebrow reveal">Washington, DC</p>
+        <h1 class="reveal">Nikola<br>Karam</h1>
+        <p class="hero-line reveal">
+          <span id="typed">Business technology professional</span><span class="caret" aria-hidden="true"></span>
+        </p>
+        <p class="sr-only">Business technology professional. Information systems technology and AI student. Former consultant at PwC. Graduate teaching assistant.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-dark" href="#projects">See the work</a>
+          <a class="btn btn-line" href="#contact">Connect</a>
+        </div>
+        <div class="stat-row reveal">
+          <div class="stat">
+            <strong>30%</strong>
+            <span>Faster regulatory response for a $550M real estate portfolio at PwC</span>
+          </div>
+          <div class="stat">
+            <strong>92%</strong>
+            <span>Accuracy prioritizing 8,469 healthcare IT support tickets</span>
+          </div>
+          <div class="stat">
+            <strong>12/12</strong>
+            <span>Integration tests passed on a zero-hallucination course planner</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow reveal">01 — About me</p>
+          <h2 class="reveal">Technology and AI, applied to business.</h2>
+        </div>
+        <div class="about-grid">
+          <figure class="reveal" style="margin:0">
+            <div class="portrait-frame">
+              <img src="Nikola Karam Corporate Headshot.png" alt="Portrait of Nikola Karam in a navy suit and white shirt" width="1085" height="1450">
+            </div>
+            <figcaption class="portrait-caption">Graduate teaching assistant at the George Washington University School of Business.</figcaption>
+          </figure>
+          <div>
+            <div class="bio">
+              <p class="reveal">Nikola Karam is a Washington, DC-based business technology professional pursuing a Master of Science in Information Systems Technology and Artificial Intelligence for Business at The George Washington University, where he also serves as a Graduate Teaching Assistant.</p>
+              <p class="reveal">Before graduate school, he spent two years as a Consultant at PwC in Doha, Qatar, advising clients across real estate, construction, and hospitality on operational efficiency, Power BI analytics, and regulatory compliance. The work included reducing regulatory response time by 30% for a $550 million real estate portfolio.</p>
+              <p class="reveal">Earlier, as a Commercial Affairs Associate at the Embassy of Ecuador in Washington, he supported bilateral trade, organized investor summits, and connected Ecuadorian exporters with U.S. buyers. He holds a B.A. in Economics from the University of Virginia and works in Python, R, SQL, Tableau, and relational database design. He is drawn to digital transformation and global business strategy, and to pairing economic judgment with data-driven AI.</p>
+            </div>
+            <ul class="chips reveal">
+              <li>Python</li>
+              <li>R</li>
+              <li>SQL</li>
+              <li>MySQL</li>
+              <li>Tableau</li>
+              <li>Power BI</li>
+              <li>Machine learning</li>
+              <li>Relational databases</li>
+            </ul>
+            <p class="about-actions reveal">
+              <a class="btn btn-dark" href="Nikola Karam Resume 2026.pdf" download="Nikola Karam Resume 2026.pdf">Download Resume</a>
+            </p>
+            <ul class="timeline">
+              <li class="reveal">
+                <time>2026 — Present</time>
+                <div>
+                  <strong>Graduate Teaching Assistant</strong>
+                  <em>George Washington University · Washington, DC</em>
+                </div>
+              </li>
+              <li class="reveal">
+                <time>2023 — 2025</time>
+                <div>
+                  <strong>Consultant</strong>
+                  <em>PwC · Doha, Qatar</em>
+                </div>
+              </li>
+              <li class="reveal">
+                <time>2022 — 2023</time>
+                <div>
+                  <strong>Commercial Affairs Associate</strong>
+                  <em>Embassy of Ecuador · Washington, DC</em>
+                </div>
+              </li>
+              <li class="reveal">
+                <time>2021</time>
+                <div>
+                  <strong>B.A. Economics</strong>
+                  <em>University of Virginia</em>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow reveal">02 — Projects</p>
+          <h2 class="reveal">Selected technical projects.</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="database" aria-pressed="false">Database Design</button>
+          <button class="filter-btn" type="button" data-filter="machine-learning" aria-pressed="false">Machine Learning</button>
+          <button class="filter-btn" type="button" data-filter="generative-ai" aria-pressed="false">Generative AI</button>
+        </div>
+        <div class="project-list">
+          <article class="project reveal" data-category="database">
+            <p class="project-index">Project 01</p>
+            <h3>Virginia DMV hybrid queue system</h3>
+            <p>I designed a dual-queue intake model and a 14-table MySQL database so appointments and walk-ins no longer share one check-in line. Virginia DMV branches serve more than 6 million drivers, and average waits run about 1 hour and 15 minutes. Field work at the Arlington branch taught me how to turn a process map into a third-normal-form schema and query the operation with joins.</p>
+            <ul class="tags" aria-label="Tools">
+              <li>MySQL</li><li>3NF</li><li>ERD</li><li>Visio</li>
+            </ul>
+          </article>
+
+          <article class="project reveal" data-category="machine-learning">
+            <p class="project-index">Project 02</p>
+            <h3>Healthcare IT ticket prioritization</h3>
+            <p>I trained a Random Forest on 8,469 support tickets and paired it with a language-model explanation and a retrieval step for standard fixes. Hospital IT downtime costs about $7,500 a minute, and manual triage at that volume is slow and uneven. The model reached 92.03% accuracy against a 34.10% baseline, and I learned that High and Critical still overlap enough to need a person to sign off.</p>
+            <ul class="tags" aria-label="Tools">
+              <li>Python</li><li>Random Forest</li><li>RAG</li><li>Anthropic API</li>
+            </ul>
+          </article>
+
+          <article class="project reveal" data-category="generative-ai">
+            <p class="project-index">Project 03</p>
+            <h3>GWU academic course planner</h3>
+            <p>I built a seven-step advising workflow for 48 graduate courses where the model only classifies intent and code checks prerequisites, credits, and term sections. Advisors carry caseloads near 300 students, and a free-form model can invent requirements. A classroom audit of an early prototype taught me to cut the flow to one model call and let deterministic rules refuse a guess.</p>
+            <ul class="tags" aria-label="Tools">
+              <li>Dify</li><li>Gemini</li><li>JSON schema</li><li>Python</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="recipes" id="recipes">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow reveal">03 — Recipes</p>
+          <h2 class="reveal">Curated recipes.</h2>
+          <p class="reveal">Two recipes I actually cook: a sharp kale salad, and Lebanese arayes — thin, crisp, and finished with something cool.</p>
+        </div>
+        <div class="recipe-grid">
+          <article class="recipe reveal">
+            <header class="recipe-head">
+              <h3>Crispy panko &amp; jalapeño kale salad</h3>
+              <p class="recipe-meta">15 min prep<br>5 min cook<br>Serves 4</p>
+            </header>
+            <div class="recipe-body">
+              <div>
+                <h4>Salad</h4>
+                <ul>
+                  <li>1 large bunch Lacinato (Tuscan) or curly kale, stems removed and thinly sliced</li>
+                  <li>1/3 cup pine nuts</li>
+                  <li>1/2 cup panko breadcrumbs</li>
+                  <li>1 tbsp olive oil, for toasting</li>
+                  <li>1/2 cup freshly grated Parmesan, plus extra shavings</li>
+                  <li>1/2 to 1 fresh jalapeño, thinly sliced</li>
+                  <li>1 large ripe avocado, diced</li>
+                </ul>
+                <h4>Lemon-mustard dressing</h4>
+                <ul>
+                  <li>3 tbsp extra-virgin olive oil</li>
+                  <li>2 tbsp fresh lemon juice</li>
+                  <li>1 tsp Dijon mustard</li>
+                  <li>1 to 1.5 tsp honey</li>
+                  <li>1/2 fresh jalapeño, finely minced</li>
+                  <li>1 small garlic clove, minced</li>
+                  <li>1/4 tsp kosher salt and 1/4 tsp black pepper</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Method</h4>
+                <ol>
+                  <li>Heat the olive oil in a small skillet. Toast the pine nuts for 2 minutes, then add the panko and a pinch of salt and stir 2–3 minutes until deep golden. Cool completely so the crumbs stay crisp.</li>
+                  <li>Whisk the lemon juice, Dijon, honey, minced jalapeño, garlic, salt, and pepper. Stream in the olive oil until the dressing emulsifies.</li>
+                  <li>Massage the kale with about two-thirds of the dressing for 1–2 minutes, until the leaves darken and shrink by about a third.</li>
+                  <li>Toss in the Parmesan, sliced jalapeño, and avocado. Fold in three-quarters of the panko-pine nut mix, drizzle the remaining dressing, and finish with the rest of the crumbs and extra cheese.</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <article class="recipe reveal">
+            <header class="recipe-head">
+              <h3>Lebanese arayes kefta</h3>
+              <p class="recipe-meta">20 min prep<br>12–15 min cook<br>4 pitas · 16 wedges</p>
+            </header>
+            <div class="recipe-body">
+              <div>
+                <h4>Kefta</h4>
+                <ul>
+                  <li>1 lb ground beef (80/20), or a 50/50 mix with lamb</li>
+                  <li>1 medium yellow onion, finely grated and squeezed dry</li>
+                  <li>1/2 cup flat-leaf parsley, finely chopped</li>
+                  <li>1 small Roma tomato, finely diced, seeds removed</li>
+                  <li>2 garlic cloves, finely minced</li>
+                  <li>1.5 tsp Lebanese 7-spice (baharat)</li>
+                  <li>1 tsp ground cumin</li>
+                  <li>1/2 tsp paprika or Aleppo pepper</li>
+                  <li>1 tsp kosher salt and 1/2 tsp black pepper</li>
+                  <li>1 tbsp pomegranate molasses, optional</li>
+                </ul>
+                <h4>To cook and serve</h4>
+                <ul>
+                  <li>4 medium Lebanese pita loaves</li>
+                  <li>3 tbsp olive oil or melted ghee</li>
+                  <li>Labneh or Greek yogurt, tahini, pickled turnips, lemon wedges</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Method</h4>
+                <ol>
+                  <li>Mix the meat, onion, parsley, tomato, garlic, spices, salt, pepper, and molasses by hand for 1–2 minutes, until tacky. Do not overwork it.</li>
+                  <li>Halve the pitas into pockets. Spread a thin, even layer of kefta, about 1/4 inch, all the way to the edges so the meat cooks before the bread burns.</li>
+                  <li>Brush both outer sides with olive oil or ghee.</li>
+                  <li>Skillet: cook over medium heat 3–4 minutes per side until charred in spots, then stand the pitas on their cut edges for 1–2 minutes so the center reaches 160°F (71°C). Oven: bake at 400°F (200°C) on a wire rack for 12–15 minutes, flipping halfway.</li>
+                  <li>Cut each half into two triangles and serve at once with labneh or tahini, pickled turnips, and lemon.</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow reveal">04 — Contact</p>
+        </div>
+        <div class="contact-panel">
+          <h2 class="reveal">Let’s connect further.</h2>
+          <div class="contact-side reveal">
+            <p>Washington, DC. Open to conversations on AI, data, and how organizations actually change.</p>
+            <a class="btn btn-dark" href="https://www.linkedin.com/in/nikolakaram" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="link-url" href="https://www.linkedin.com/in/nikolakaram" target="_blank" rel="noopener noreferrer">linkedin.com/in/nikolakaram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>Nikola Karam · <time id="year" datetime="2026">2026</time></p>
+      <div class="footer-end">
+        <ul class="footer-links">
+          <li><a href="https://github.com/nikolakaram" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/nikolakaram" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+        <a class="back-top" href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project");
+    const filterMotion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const showCard = (card) => {
+      const wasHidden = card.hidden || card.classList.contains("is-out");
+      if (wasHidden) card.style.animation = "none";
+      card.hidden = false;
+      if (filterMotion) requestAnimationFrame(() => card.classList.remove("is-out"));
+      else card.classList.remove("is-out");
+    };
+
+    const hideCard = (card) => {
+      card.style.animation = "none";
+      if (!filterMotion) {
+        card.classList.add("is-out");
+        card.hidden = true;
+        return;
+      }
+      card.classList.add("is-out");
+      window.setTimeout(() => {
+        if (card.classList.contains("is-out")) card.hidden = true;
+      }, 360);
+    };
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        filterButtons.forEach((item) => {
+          const on = item === button;
+          item.classList.toggle("is-active", on);
+          item.setAttribute("aria-pressed", String(on));
+        });
+        projectCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          if (match) showCard(card);
+          else if (!card.hidden) hideCard(card);
+        });
+      });
+    });
+
+    const nav = document.getElementById("site-nav");
+    const toggle = document.querySelector(".nav-toggle");
+    const links = document.getElementById("nav-links");
+    const navAnchors = links.querySelectorAll("a");
+    const highlight = document.createElement("span");
+    highlight.className = "nav-highlight";
+    highlight.setAttribute("aria-hidden", "true");
+    links.appendChild(highlight);
+
+    let highlightPlaced = false;
+    const moveHighlight = () => {
+      const active = links.querySelector("a.active");
+      const hidden = getComputedStyle(links).display === "none";
+      if (!active || hidden) {
+        highlight.style.opacity = "0";
+        return;
+      }
+      const parent = links.getBoundingClientRect();
+      const box = active.getBoundingClientRect();
+      if (!highlightPlaced) highlight.style.transition = "none";
+      highlight.style.opacity = "1";
+      highlight.style.width = box.width + "px";
+      highlight.style.height = box.height + "px";
+      highlight.style.transform = "translate(" + (box.left - parent.left) + "px, " + (box.top - parent.top) + "px)";
+      if (!highlightPlaced) {
+        highlightPlaced = true;
+        requestAnimationFrame(() => { highlight.style.transition = ""; });
+      }
+    };
+
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!open));
+      toggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+      links.classList.toggle("open", !open);
+      moveHighlight();
+    });
+
+    navAnchors.forEach((anchor) => {
+      anchor.addEventListener("click", () => {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open menu");
+        links.classList.remove("open");
+      });
+    });
+
+    const onScroll = () => {
+      nav.classList.toggle("scrolled", window.scrollY > 12);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const sections = ["about", "projects", "recipes", "contact"].map((id) => document.getElementById(id));
+    const setActive = () => {
+      const mark = window.scrollY + 120;
+      let current = "";
+      sections.forEach((section) => {
+        if (section.offsetTop <= mark) current = section.id;
+      });
+      navAnchors.forEach((anchor) => {
+        anchor.classList.toggle("active", anchor.getAttribute("href") === "#" + current);
+      });
+      moveHighlight();
+    };
+    setActive();
+    window.addEventListener("scroll", setActive, { passive: true });
+    window.addEventListener("resize", moveHighlight);
+
+    const phrases = [
+      "Business technology professional",
+      "Information systems technology and AI student",
+      "Former consultant at PwC",
+      "Graduate teaching assistant"
+    ];
+    const typed = document.getElementById("typed");
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    async function typeLoop() {
+      let index = 0;
+      typed.textContent = "";
+      while (true) {
+        const phrase = phrases[index];
+        for (let i = 1; i <= phrase.length; i++) {
+          typed.textContent = phrase.slice(0, i);
+          await sleep(46);
+        }
+        await sleep(1700);
+        for (let i = phrase.length; i >= 0; i--) {
+          typed.textContent = phrase.slice(0, i);
+          await sleep(24);
+        }
+        await sleep(320);
+        index = (index + 1) % phrases.length;
+      }
+    }
+
+    const motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (motionOk) {
+      typeLoop();
+    } else if (typed) {
+      typed.textContent = phrases.join(". ");
+      document.querySelector(".caret").style.display = "none";
+    }
+    if (motionOk && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+      document.querySelectorAll(".reveal").forEach((el, index) => {
+        el.style.animationDelay = Math.min(index % 4, 3) * 80 + "ms";
+        observer.observe(el);
+      });
+    } else {
+      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+    }
+  </script>
+</body>
+</html>
