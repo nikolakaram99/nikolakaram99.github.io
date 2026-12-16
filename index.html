@@ -244,6 +244,35 @@
       display: grid;
       gap: 1.15rem;
     }
+    .hero-kicker {
+      display: grid;
+      justify-items: start;
+      gap: 0.75rem;
+    }
+    .open-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0;
+      padding: 0.38rem 0.8rem 0.38rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink-soft);
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+    .open-pill::before {
+      content: "";
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: var(--brass);
+      flex: none;
+    }
     .hero h1 {
       font-size: clamp(4.8rem, 13vw, 10.5rem);
       font-weight: 700;
@@ -664,7 +693,10 @@
         <span class="orb orb-c"></span>
       </div>
       <div class="wrap hero-grid">
-        <p class="eyebrow reveal">Washington, DC</p>
+        <div class="hero-kicker reveal">
+          <p class="eyebrow">Washington, DC</p>
+          <p class="open-pill">Open to AI Solution Architect &amp; Solutions Engineer Roles</p>
+        </div>
         <h1 class="reveal">Nikola<br>Karam</h1>
         <p class="hero-line reveal">
           <span id="typed">Business technology professional</span><span class="caret" aria-hidden="true"></span>
